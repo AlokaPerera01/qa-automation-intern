@@ -43,11 +43,11 @@ npx playwright show-report   # view the HTML report after a run
 
 **Project structure**
 
-   tests/       - test specs (login, purchase flow, sanity)
+  - tests/       - test specs (login, purchase flow, sanity)
 
-   pages/       - Page Object classes (LoginPage, ProductsPage, etc.)
+  - pages/       - Page Object classes (LoginPage, ProductsPage, etc.)
 
-   fixtures/    - test data kept separate from test logic
+  - fixtures/    - test data kept separate from test logic
 
 
 
