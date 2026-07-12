@@ -46,8 +46,8 @@ test.describe('Purchase flow', () => {
 
     // Prices are known/fixed on SauceDemo's demo data, so we can assert exact totals
     await expect(checkoutPage.itemTotal).toHaveText('Item total: $39.98');
-await expect(checkoutPage.tax).toHaveText('Tax: $3.20');
-await expect(checkoutPage.total).toHaveText('Total: $43.18');
+    await expect(checkoutPage.tax).toHaveText('Tax: $3.20');
+    await expect(checkoutPage.total).toHaveText('Total: $43.18');
 
     // Complete the order 
     await checkoutPage.finish();
