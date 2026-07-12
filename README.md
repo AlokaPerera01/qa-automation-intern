@@ -2,11 +2,11 @@
 
 
 
-Automated test suite for https://www.saucedemo.com, built with \*\*Playwright + TypeScript\*\*.
+Automated test suite for https://www.saucedemo.com, built with **Playwright + TypeScript**.
 
 
 
-\*Framework choice\*
+**Framework choice**
 
 Chose Playwright over Cypress/Selenium for its built-in auto-waiting (fewer flaky tests),native trace/screenshot/video capture on failure, and straightforward TypeScript support.
 
@@ -14,7 +14,7 @@ Chose Playwright over Cypress/Selenium for its built-in auto-waiting (fewer flak
 
 
 
-\*Setup\*
+**Setup**
 
 ```bash
 
@@ -26,7 +26,7 @@ npx playwright install
 
 
 
-\*Running the tests\*
+**Running the tests**
 
 ```bash
 
@@ -40,7 +40,7 @@ npx playwright show-report   # view the HTML report after a run
 
 
 
-\*Project structure\*
+**Project structure**
 
 tests/       - test specs (login, purchase flow, sanity)
 
@@ -52,7 +52,7 @@ fixtures/    - test data kept separate from test logic
 
 
 
-\*Bonus: CI Pipeline\*
+**Bonus: CI Pipeline**
 
 Chose the GitHub Actions option - `.github/workflows/playwright.yml` installs dependencies and runs the full suite on every push/PR to main, uploading the HTML report as a build artifact.
 
