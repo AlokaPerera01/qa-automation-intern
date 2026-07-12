@@ -1,4 +1,4 @@
-# Bug Report — SauceDemo (problem_user)
+# Bug Report - SauceDemo (problem_user)
 
 Tested by: Aloka Perera
 Date: 2026-07-12
