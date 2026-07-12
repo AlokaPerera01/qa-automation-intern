@@ -5,12 +5,16 @@ export class ProductsPage {
   readonly pageTitle: Locator;
   readonly cartBadge: Locator;
   readonly cartLink: Locator;
+  readonly menuButton: Locator;
+  readonly logoutLink: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.pageTitle = page.locator('.title');
     this.cartBadge = page.locator('.shopping_cart_badge');
     this.cartLink = page.locator('.shopping_cart_link');
+    this.menuButton = page.locator('#react-burger-menu-btn');
+    this.logoutLink = page.locator('#logout_sidebar_link');
   }
 
   // SauceDemo builds each add-to-cart button's id from the product name,
@@ -33,5 +37,10 @@ export class ProductsPage {
 
   async goToCart() {
     await this.cartLink.click();
+  }
+
+  async logout() {
+    await this.menuButton.click();
+    await this.logoutLink.click();
   }
 }

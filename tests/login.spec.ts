@@ -1,23 +1,8 @@
-/*import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { users } from '../fixtures/users';
-
-test.describe('Login', () => {
-  test('standard user can log in and lands on the products page', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-
-    await loginPage.login(users.standard.username, users.standard.password);
-
-    // After a successful login, SauceDemo redirects to /inventory.html
-    await expect(page).toHaveURL(/inventory.html/);
-    await expect(page.locator('.title')).toHaveText('Products');
-  });
-});*/
 
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { users, invalidPassword } from '../fixtures/users';
+import { ProductsPage } from '../pages/ProductsPage';
 
 test.describe('Login', () => {
   test('standard user can log in and lands on the products page', async ({ page }) => {
@@ -55,15 +40,15 @@ test.describe('Login', () => {
     await expect(loginPage.errorMessage).toContainText('Username is required');
   });
 
-  test('logout returns the user to the login page', async ({ page }) => {
+ test('logout returns the user to the login page', async ({ page }) => {
     const loginPage = new LoginPage(page);
+    const productsPage = new ProductsPage(page);
+
     await loginPage.goto();
     await loginPage.login(users.standard.username, users.standard.password);
     await expect(page).toHaveURL(/inventory.html/);
 
-    // Open the hamburger menu and click Logout
-    await page.locator('#react-burger-menu-btn').click();
-    await page.locator('#logout_sidebar_link').click();
+    await productsPage.logout();
 
     await expect(page).toHaveURL('https://www.saucedemo.com/');
     await expect(loginPage.loginButton).toBeVisible();
