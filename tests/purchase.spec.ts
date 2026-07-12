@@ -12,12 +12,12 @@ test.describe('Purchase flow', () => {
     const cartPage = new CartPage(page);
     const checkoutPage = new CheckoutPage(page);
 
-    // --- Login ---
+    // Login
     await loginPage.goto();
     await loginPage.login(users.standard.username, users.standard.password);
     await expect(page).toHaveURL(/inventory.html/);
 
-    // --- Add two products ---
+    // Add two products
     await productsPage.addProductToCart('Sauce Labs Backpack');
     await productsPage.addProductToCart('Sauce Labs Bike Light');
 
@@ -32,11 +32,11 @@ test.describe('Purchase flow', () => {
     );
     expect(cartItemNames).toHaveLength(2);
 
-    // --- Checkout: fill in customer info ---
+    // Checkout: fill in customer info
     await cartPage.checkout();
     await checkoutPage.fillInfo('Jane', 'Doe', '10100');
 
-    // --- Order summary: correct items and totals ---
+    // Order summary: correct items and totals
     const summaryItemNames = await checkoutPage.summaryItems
       .locator('.inventory_item_name')
       .allTextContents();
