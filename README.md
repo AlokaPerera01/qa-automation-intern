@@ -1,4 +1,4 @@
-\*\*SauceDemo QA Automation - Intern Assignment\*\*
+*SauceDemo QA Automation - Intern Assignment*
 
 
 
